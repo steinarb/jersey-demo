@@ -1,5 +1,6 @@
+package no.priv.bang.demos.jerseyinkaraf.webgui;
 /*
- * Copyright 2018-2024 Steinar Bang
+ * Copyright 2018-2026 Steinar Bang
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,7 +14,6 @@
  * See the License for the specific language governing permissions and limitations
  * under the License.
  */
-package no.priv.bang.demos.jerseyinkaraf.webgui;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -29,13 +29,10 @@ import org.junit.jupiter.api.Test;
 
 import com.mockrunner.mock.web.MockHttpServletResponse;
 
-import no.priv.bang.osgi.service.mocks.logservice.MockLogService;
-
 class CounterDisplayTest {
 
     @Test
     void testDoGet() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURI()).thenReturn("http://localhost:8181/jerseyinkaraf/");
@@ -43,7 +40,6 @@ class CounterDisplayTest {
         var response = new MockHttpServletResponse();
 
         var servlet = new CounterDisplay();
-        servlet.setLogservice(logservice);
 
         servlet.service(request, response);
 
@@ -57,7 +53,6 @@ class CounterDisplayTest {
 
     @Test
     void testDoGetWithError() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURI()).thenReturn("http://localhost:8181/jerseyinkaraf/");
@@ -68,7 +63,6 @@ class CounterDisplayTest {
         when(response.getOutputStream()).thenReturn(outputstream);
 
         var servlet = new CounterDisplay();
-        servlet.setLogservice(logservice);
 
         servlet.service(request, response);
 
@@ -81,7 +75,6 @@ class CounterDisplayTest {
 
     @Test
     void testDoGetWithNotFound() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURI()).thenReturn("http://localhost:8181/jerseyinkaraf/");
@@ -92,7 +85,6 @@ class CounterDisplayTest {
         when(response.getOutputStream()).thenReturn(outputstream);
 
         var servlet = new CounterDisplay();
-        servlet.setLogservice(logservice);
 
         servlet.service(request, response);
 
@@ -105,7 +97,6 @@ class CounterDisplayTest {
 
     @Test
     void testDoGetWithRedirect() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURI()).thenReturn("http://localhost:8181/jerseyinkaraf");
@@ -115,7 +106,6 @@ class CounterDisplayTest {
         when(response.getOutputStream()).thenReturn(outputstream);
 
         var servlet = new CounterDisplay();
-        servlet.setLogservice(logservice);
 
         servlet.service(request, response);
 

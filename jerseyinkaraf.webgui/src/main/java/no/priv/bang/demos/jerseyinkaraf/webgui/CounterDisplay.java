@@ -27,25 +27,17 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardContextSelect;
 import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletPattern;
-import org.osgi.service.log.LogService;
-
-import no.priv.bang.osgi.service.adapters.logservice.LoggerAdapter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component(service={Servlet.class})
 @HttpWhiteboardContextSelect("(" + HTTP_WHITEBOARD_CONTEXT_NAME + "=jerseyinkaraf)")
 @HttpWhiteboardServletPattern("/*")
 public class CounterDisplay extends HttpServlet {
     private static final long serialVersionUID = 8151853019014154334L;
-    private final LoggerAdapter logger = new LoggerAdapter(getClass());
-
-    @Reference
-    public void setLogservice(LogService logservice) {
-        this.logger.setLogService(logservice);
-    }
-
+    private static final Logger logger = LoggerFactory.getLogger(CounterDisplay.class);
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) {

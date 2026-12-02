@@ -1,5 +1,6 @@
+package no.priv.bang.demos.jerseyinkaraf.webapi;
 /*
- * Copyright 2018-2024 Steinar Bang
+ * Copyright 2018-2026 Steinar Bang
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -13,7 +14,6 @@
  * See the License for the specific language governing permissions and limitations
  * under the License.
  */
-package no.priv.bang.demos.jerseyinkaraf.webapi;
 
 import static org.osgi.service.http.whiteboard.HttpWhiteboardConstants.HTTP_WHITEBOARD_CONTEXT_NAME;
 
@@ -24,8 +24,6 @@ import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardContextSelect;
 import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletName;
 import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletPattern;
-import org.osgi.service.log.LogService;
-
 import no.priv.bang.demos.jerseyinkaraf.servicedef.Counter;
 import no.priv.bang.servlet.jersey.JerseyServlet;
 
@@ -39,11 +37,5 @@ public class CounterServiceServlet extends JerseyServlet {
     @Reference
     public void setCounter(Counter counter) {
         addInjectedOsgiService(Counter.class, counter);
-    }
-
-    @Override
-    @Reference
-    public void setLogService(LogService logservice) {
-        super.setLogService(logservice);
     }
 }
