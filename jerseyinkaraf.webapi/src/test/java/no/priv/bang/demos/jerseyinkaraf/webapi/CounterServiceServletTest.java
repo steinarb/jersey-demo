@@ -40,14 +40,12 @@ import com.mockrunner.mock.web.MockHttpServletResponse;
 import no.priv.bang.demos.jerseyinkaraf.servicedef.Counter;
 import no.priv.bang.demos.jerseyinkaraf.servicedef.beans.Count;
 import no.priv.bang.demos.jerseyinkaraf.services.CounterService;
-import no.priv.bang.osgi.service.mocks.logservice.MockLogService;
 
 class CounterServiceServletTest {
     static final ObjectMapper mapper = new ObjectMapper();
 
     @Test
     void testDoGet() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getProtocol()).thenReturn("HTTP/1.1");
         when(request.getMethod()).thenReturn("GET");
@@ -59,7 +57,6 @@ class CounterServiceServletTest {
         var response = new MockHttpServletResponse();
 
         var servlet = new CounterServiceServlet();
-        servlet.setLogService(logservice);
         var counterService = mock(Counter.class);
         when(counterService.currentValue()).thenReturn(new Count(0));
         servlet.setCounter(counterService);
@@ -80,7 +77,6 @@ class CounterServiceServletTest {
 
     @Test
     void testDoGetAfterCounterIncrement() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURL()).thenReturn(new StringBuffer("http://localhost:8181/jerseyinkaraf/api/counter"));
@@ -91,7 +87,6 @@ class CounterServiceServletTest {
         var response = new MockHttpServletResponse();
 
         var servlet = new CounterServiceServlet();
-        servlet.setLogService(logservice);
         var counterService = new CounterService();
         servlet.setCounter(counterService);
 
@@ -125,7 +120,6 @@ class CounterServiceServletTest {
 
     @Test
     void testDoGetWithError() throws ServletException, IOException {
-        var logservice = new MockLogService();
         var request = mock(HttpServletRequest.class);
         when(request.getMethod()).thenReturn("GET");
         when(request.getRequestURL()).thenReturn(new StringBuffer("http://localhost:8181/jerseyinkaraf/api/counter"));
@@ -136,7 +130,6 @@ class CounterServiceServletTest {
         var response = new MockHttpServletResponse();
 
         var servlet = new CounterServiceServlet();
-        servlet.setLogService(logservice);
         // Create a mock Counter service that causes the internal server error
         var counterService = mock(Counter.class);
         var exception = new InternalServerErrorException();
