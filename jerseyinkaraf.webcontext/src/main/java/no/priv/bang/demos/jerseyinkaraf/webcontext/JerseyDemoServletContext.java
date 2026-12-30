@@ -1,5 +1,5 @@
 /*
- * Copyright 2021 Steinar Bang
+ * Copyright 2021-2026 Steinar Bang
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,8 +16,8 @@
 package no.priv.bang.demos.jerseyinkaraf.webcontext;
 
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.http.context.ServletContextHelper;
-import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardContext;
+import org.osgi.service.servlet.context.ServletContextHelper;
+import org.osgi.service.servlet.whiteboard.propertytypes.HttpWhiteboardContext;
 
 @Component(service=ServletContextHelper.class, immediate=true)
 @HttpWhiteboardContext(name = "jerseyinkaraf", path = "/jerseyinkaraf")
